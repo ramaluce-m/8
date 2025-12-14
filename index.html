@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مركز الخريف للاستشارات النفسية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d35400;       /* برتقالي خريفي */
+      --secondary: #e67e22;     /* برتقالي فاتح */
+      --accent: #27ae60;        /* أخضر طبيعي */
+      --bg-color: #fdf5e6;      /* بيج دافئ */
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --text-main: #5d4037;     /* بني غامق */
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to bottom, #fdf5e6, #fae5d3);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* --- خلفية أوراق الخريف المتحركة --- */
+    #leaves-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .leaf {
+      position: absolute;
+      top: -50px;
+      width: 30px;
+      height: 30px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.7;
+      border-radius: 5px 50px; /* شكل ورقة بسيط */
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translate(100px, 110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* --- الهيكل الرئيسي --- */
+    header {
+      background: linear-gradient(135deg, #d35400, #c0392b);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(211, 84, 0, 0.3);
+      position: relative;
+      z-index: 10;
+      border-bottom-left-radius: 50% 20px;
+      border-bottom-right-radius: 50% 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+      margin-top: -30px;
+      position: relative;
+      z-index: 20;
+    }
+
+    nav a {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transform-style: preserve-3d;
+    }
+
+    nav a:hover, nav a.active-link {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(211, 84, 0, 0.3);
+    }
+
+    /* --- المحتوى والبطاقات (3D Glass) --- */
+    main {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+      perspective: 1000px; /* لتفعيل الـ 3D */
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px) rotateX(-10deg); }
+      to { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 
+        0 15px 35px rgba(0,0,0,0.1),
+        inset 0 0 20px rgba(255,255,255,0.5); /* تأثير زجاجي */
+      text-align: center;
+      margin-bottom: 30px;
+      transform: translateZ(0);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 25px;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 50%;
+      height: 3px;
+      background: var(--secondary);
+      margin: 5px auto 0;
+      border-radius: 2px;
+    }
+
+    /* --- الخدمات --- */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .service {
+      background: rgba(255, 255, 255, 0.6);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid white;
+      font-weight: bold;
+      color: var(--text-main);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+
+    .service:hover {
+      background: white;
+      transform: scale(1.05) rotate(1deg);
+      border-color: var(--secondary);
+      color: var(--primary);
+    }
+
+    /* --- النموذج --- */
+    form input, form textarea {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: rgba(255,255,255,0.8);
+      font-family: inherit;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    form input:focus, form textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      background: white;
+      transform: scale(1.01);
+    }
+
+    form button {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-top: 10px;
+      box-shadow: 0 5px 15px rgba(211, 84, 0, 0.4);
+    }
+
+    form button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(211, 84, 0, 0.6);
+    }
+
+    #result {
+      margin-top: 15px;
+      color: var(--accent);
+      font-weight: bold;
+      min-height: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- حاوية أوراق الخريف المتحركة -->
+<div id="leaves-container"></div>
+
+<header>
+  <h1>مركز الخريف للاستشارات</h1>
+  <p>دع روحك تتنفس في مساحة من الهدوء والسكينة</p>
+</header>
+
+<nav>
+  <a onclick="showSection('home')" id="nav-home" class="active-link">الرئيسية</a>
+  <a onclick="showSection('services')" id="nav-services">الخدمات</a>
+  <a onclick="showSection('about')" id="nav-about">من نحن</a>
+  <a onclick="showSection('contact')" id="nav-contact">تواصل معنا</a>
+</nav>
+
+<main>
+  <section id="home" class="active">
+    <div class="card">
+      <h2>مرحباً بك في عالمك الآمن</h2>
+      <p style="line-height: 1.8; font-size: 1.1rem;">
+        في خضم ضجيج الحياة، نحتاج جميعاً إلى لحظة سكون. <br>
+        نقدم لك هنا مساحة آمنة وسرية لترتيب أفكارك ومشاعرك بمساعدة مختصين محترفين.
+        استعد توازنك النفسي كما تستعيد الطبيعة توازنها في كل فصل.
+      </p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="card">
+      <h2>رحلة التعافي تبدأ هنا</h2>
+      <div class="services">
+        <div class="service">🍃 علاج القلق والتوتر</div>
+        <div class="service">🍂 تجاوز الاكتئاب</div>
+        <div class="service">🍁 الاستشارات الزوجية</div>
+        <div class="service">🌾 بناء الثقة والذات</div>
+        <div class="service">🍵 جلسات التأمل</div>
+        <div class="service">🪵 العلاج السلوكي</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="card">
+      <h2>عائلتنا المهنية</h2>
+      <p style="line-height: 1.8;">
+        نحن نخبة من الأطباء والمعالجين النفسيين المرخصين. نؤمن بأن العلاج النفسي فن وعلم.
+        نهجنا يدمج بين أحدث النظريات العلمية وبين الدفء الإنساني الذي يحتاجه كل شخص.
+        <br><br>
+        <strong>رؤيتنا:</strong> مجتمع يتمتع بالصحة النفسية والمرونة العاطفية.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <h2>نحن هنا للاستماع</h2>
+      <form onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="الاسم (يمكن استخدام اسم مستعار)" required>
+        <input type="email" id="email" placeholder="البريد الإلكتروني للتواصل" required>
+        <textarea id="message" rows="5" placeholder="كيف يمكننا مساعدتك اليوم؟" required></textarea>
+        <button type="submit">إرسال الطلب</button>
+      </form>
+      <p id="result"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 مركز الخريف للاستشارات النفسية - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+  // --- تبديل الأقسام ---
+  function showSection(id) {
+    // إخفاء جميع الأقسام
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => section.classList.remove('active'));
+    
+    // إظهار القسم المطلوب
+    document.getElementById(id).classList.add('active');
+
+    // تحديث الزر النشط في القائمة
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach(link => link.classList.remove('active-link'));
+    document.getElementById('nav-' + id).classList.add('active-link');
+  }
+
+  // --- محاكاة إرسال النموذج ---
+  function sendMessage(event) {
+    event.preventDefault();
+    const btn = event.target.querySelector('button');
+    const originalText = btn.innerText;
+    
+    btn.innerText = "جاري الإرسال...";
+    btn.disabled = true;
+
+    setTimeout(() => {
+      const name = document.getElementById('name').value;
+      document.getElementById('result').innerHTML = 
+        `<span style="color:#27ae60">شكراً ${name}، رسالتك وصلت بأمان. سنتواصل معك قريباً.</span>`;
+      event.target.reset();
+      btn.innerText = originalText;
+      btn.disabled = false;
+    }, 1500);
+  }
+
+  // --- إنشاء أوراق الخريف المتحركة (3D Leaves) ---
+  function createLeaves() {
+    const container = document.getElementById('leaves-container');
+    const colors = ['#d35400', '#e67e22', '#f1c40f', '#8e44ad', '#2ecc71']; // ألوان خريفية
+    const leafCount = 20; // عدد الأوراق
+
+    for (let i = 0; i < leafCount; i++) {
+      const leaf = document.createElement('div');
+      leaf.classList.add('leaf');
+      
+      // خصائص عشوائية لكل ورقة
+      const left = Math.random() * 100; // مكان البدء الأفقي
+      const animDuration = Math.random() * 5 + 5; // سرعة السقوط (5 إلى 10 ثواني)
+      const animDelay = Math.random() * 5; // تأخير البدء
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const size = Math.random() * 20 + 15; // حجم الورقة
+
+      leaf.style.left = left + '%';
+      leaf.style.animationDuration = animDuration + 's';
+      leaf.style.animationDelay = animDelay + 's';
+      leaf.style.backgroundColor = color;
+      leaf.style.width = size + 'px';
+      leaf.style.height = size + 'px';
+
+      container.appendChild(leaf);
+    }
+  }
+
+  // تشغيل الأوراق عند التحميل
+  window.onload = createLeaves;
+
+</script>
+
+</body>
+</html>
